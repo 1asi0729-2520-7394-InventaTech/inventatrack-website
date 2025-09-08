@@ -1,0 +1,65 @@
+{
+  "nav": {
+    "features": "Features",
+    "industries": "Industries",
+    "contact": "Contact"
+  },
+  "hero": {
+    "title": "Smart Food Inventory Management",
+    "subtitle": "Streamline your food business operations with InventaTrack. Track products, manage expiration dates, control stock levels, and generate insights that reduce waste and optimize efficiency.",
+    "cta1": "Start Free Trial",
+    "cta2": "Watch Demo"
+  },
+  "features": {
+    "title": "Powerful Features for Food Businesses",
+    "subtitle": "Everything you need to manage your food inventory efficiently and reduce operational costs.",
+    "card1": {
+      "title": "Product Registration",
+      "text": "Easily register and categorize all your food products with detailed information, nutritional data, and supplier details."
+    },
+    "card2": {
+      "title": "Expiration Control",
+      "text": "Track expiration dates automatically and receive alerts before products expire, helping you minimize waste and maximize profits."
+    },
+    "card3": {
+      "title": "Stock Management",
+      "text": "Monitor stock levels in real-time, manage entries and exits, and get notified when inventory runs low."
+    }
+  },
+  "industries": {
+    "title": "Perfect for Every Food Business",
+    "subtitle": "InventaTrack adapts to various food industry sectors, providing specialized solutions for each business type.",
+    "card1": "Restaurants",
+    "card2": "Hotels",
+    "card3": "Supermarkets"
+  },
+  "cta": {
+    "title": "Ready to Transform Your Inventory Management?",
+    "subtitle": "Join thousands of food businesses that have reduced waste...",
+    "cta1": "Get Started Free",
+    "cta2": "Schedule Demo"
+  },
+  "footer": {
+    "brand": "InventaTrack",
+    "description": "Smart inventory management for the modern food business.",
+    "product": {
+      "title": "Product",
+      "features": "Features",
+      "pricing": "Pricing",
+      "integrations": "Integrations"
+    },
+    "support": {
+      "title": "Support",
+      "help": "Help Center",
+      "contact": "Contact",
+      "status": "Status"
+    },
+    "company": {
+      "title": "Company",
+      "about": "About",
+      "blog": "Blog",
+      "careers": "Careers"
+    },
+    "copy": "© 2025 InventaTrack. All rights reserved."
+  }
+}

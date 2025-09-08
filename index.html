@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>InventaTrack - Smart Food Inventory Management</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <header>
+      <div class="container">
+        <nav>
+          <a href="#" class="logo">InventaTrack</a>
+          <ul class="nav-links" id="navLinks">
+            <li><a href="#features" data-key="nav.features">Features</a></li>
+            <li>
+              <a href="#industries" data-key="nav.industries">Industries</a>
+            </li>
+            <li><a href="#contact" data-key="nav.contact">Contact</a></li>
+            <li>
+              <button class="language-switcher" id="langSwitcher">
+                <span id="langText">ES</span>
+              </button>
+            </li>
+          </ul>
+          <button class="mobile-menu" onclick="toggleMobileMenu()">☰</button>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero -->
+      <section class="hero">
+        <div class="container">
+          <div class="hero-content">
+            <div class="hero-text">
+              <h1 data-key="hero.title">Smart Food Inventory Management</h1>
+              <p data-key="hero.subtitle">
+                Streamline your food business operations with InventaTrack...
+              </p>
+              <div class="cta-buttons">
+                <a href="#" class="btn btn-primary" data-key="hero.cta1"
+                  >Start Free Trial</a
+                >
+                <a href="#" class="btn btn-secondary" data-key="hero.cta2"
+                  >Watch Demo</a
+                >
+              </div>
+            </div>
+            <div class="hero-visual">
+              <div class="dashboard-mockup">
+                <div class="mockup-content">
+                  <div class="mockup-bars">
+                    <div class="mockup-bar"></div>
+                    <div class="mockup-bar"></div>
+                    <div class="mockup-bar"></div>
+                    <div class="mockup-bar"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Features -->
+      <section class="features" id="features">
+        <div class="container">
+          <div class="section-header">
+            <h2 data-key="features.title">
+              Powerful Features for Food Businesses
+            </h2>
+            <p data-key="features.subtitle">
+              Everything you need to manage your food inventory efficiently...
+            </p>
+          </div>
+          <div class="features-grid">
+            <!-- Feature 1 -->
+            <div class="feature-card">
+              <div class="feature-icon">📦</div>
+              <h3 data-key="features.card1.title">Product Registration</h3>
+              <p data-key="features.card1.text">
+                Easily register and categorize...
+              </p>
+            </div>
+
+            <!-- Feature 2 -->
+            <div class="feature-card">
+              <div class="feature-icon">⏰</div>
+              <h3 data-key="features.card2.title">Expiration Control</h3>
+              <p data-key="features.card2.text">
+                Track expiration dates automatically...
+              </p>
+            </div>
+
+            <!-- Feature 3 -->
+            <div class="feature-card">
+              <div class="feature-icon">📊</div>
+              <h3 data-key="features.card3.title">Stock Management</h3>
+              <p data-key="features.card3.text">
+                Monitor stock levels in real time...
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Industries -->
+      <section class="industries" id="industries">
+        <div class="container">
+          <div class="section-header">
+            <h2 data-key="industries.title">Perfect for Every Food Business</h2>
+            <p data-key="industries.subtitle">
+              InventaTrack adapts to various...
+            </p>
+          </div>
+          <div class="industries-grid">
+            <!-- Industry 1 -->
+            <div class="industry-card">
+              <div class="industry-icon">🍽️</div>
+              <h3 data-key="industries.card1">Restaurants</h3>
+            </div>
+
+            <!-- Industry 2 -->
+            <div class="industry-card">
+              <div class="industry-icon">🏨</div>
+              <h3 data-key="industries.card2">Hotels</h3>
+            </div>
+
+            <!-- Industry 3 -->
+            <div class="industry-card">
+              <div class="industry-icon">🛒</div>
+              <h3 data-key="industries.card3">Supermarkets</h3>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA -->
+      <section class="cta" id="contact">
+        <div class="container">
+          <h2 class="cta-title" data-key="cta.title">
+            Ready to Transform Your Inventory Management?
+          </h2>
+          <p class="cta-subtitle" data-key="cta.subtitle">
+            Join thousands of food businesses that have reduced waste...
+          </p>
+          <div class="cta-buttons">
+            <a href="#get-started" class="btn primary" data-key="cta.button1"
+              >Get Started Free</a
+            >
+            <a href="#demo" class="btn secondary" data-key="cta.button2"
+              >Schedule Demo</a
+            >
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <div class="footer-content">
+          <!-- Section 1 -->
+          <div class="footer-section">
+            <h3 data-key="footer.brand">InventaTrack</h3>
+            <p data-key="footer.description">
+              Smart inventory management for the modern food business.
+            </p>
+          </div>
+
+          <!-- Section 2 -->
+          <div class="footer-section">
+            <h3 data-key="footer.product.title">Product</h3>
+            <p data-key="footer.product.features">Features</p>
+            <p data-key="footer.product.pricing">Pricing</p>
+            <p data-key="footer.product.integrations">Integrations</p>
+          </div>
+
+          <!-- Section 3 -->
+          <div class="footer-section">
+            <h3 data-key="footer.support.title">Support</h3>
+            <p data-key="footer.support.help">Help Center</p>
+            <p data-key="footer.support.contact">Contact</p>
+            <p data-key="footer.support.status">Status</p>
+          </div>
+
+          <!-- Section 4 -->
+          <div class="footer-section">
+            <h3 data-key="footer.company.title">Company</h3>
+            <p data-key="footer.company.about">About</p>
+            <p data-key="footer.company.blog">Blog</p>
+            <p data-key="footer.company.careers">Careers</p>
+          </div>
+        </div>
+
+        <!-- Bottom -->
+        <div class="footer-bottom">
+          <p data-key="footer.copy">
+            © 2025 InventaTrack. All rights reserved.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+  </body>
+</html>

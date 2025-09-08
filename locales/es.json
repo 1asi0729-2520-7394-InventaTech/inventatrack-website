@@ -1,0 +1,65 @@
+{
+  "nav": {
+    "features": "Características",
+    "industries": "Industrias",
+    "contact": "Contacto"
+  },
+  "hero": {
+    "title": "Gestión Inteligente de Inventario Alimentario",
+    "subtitle": "Optimiza las operaciones de tu negocio alimentario con InventaTrack. Rastrea productos, gestiona fechas de caducidad...",
+    "cta1": "Prueba Gratuita",
+    "cta2": "Ver Demo"
+  },
+  "features": {
+    "title": "Funcionalidades Poderosas para Negocios Alimentarios",
+    "subtitle": "Todo lo que necesitas para gestionar tu inventario alimentario de manera eficiente y reducir costos operativos.",
+    "card1": {
+      "title": "Registro de Productos",
+      "text": "Registra y categoriza fácilmente todos tus productos alimentarios con información detallada, datos nutricionales y detalles de proveedores."
+    },
+    "card2": {
+      "title": "Control de Caducidad",
+      "text": "Rastrea fechas de caducidad automáticamente y recibe alertas antes de que los productos expiren, ayudándote a minimizar desperdicios y maximizar ganancias."
+    },
+    "card3": {
+      "title": "Gestión de Stock",
+      "text": "Monitorea niveles de stock en tiempo real, gestiona entradas y salidas, y recibe notificaciones cuando el inventario esté bajo."
+    }
+  },
+  "industries": {
+    "title": "Perfecto para Cualquier Negocio Alimentario",
+    "subtitle": "InventaTrack se adapta a varios sectores de la industria alimentaria, proporcionando soluciones especializadas para cada tipo de negocio.",
+    "card1": "Restaurantes",
+    "card2": "Hoteles",
+    "card3": "Supermercados"
+  },
+  "cta": {
+    "title": "¿Listo para Transformar tu Gestión de Inventario?",
+    "subtitle": "Únete a miles de negocios alimentarios que han reducido desperdicios...",
+    "cta1": "Comenzar Gratis",
+    "cta2": "Agendar Demo"
+  },
+  "footer": {
+    "brand": "InventaTrack",
+    "description": "Gestión inteligente de inventario para el negocio alimentario moderno.",
+    "product": {
+      "title": "Producto",
+      "features": "Características",
+      "pricing": "Precios",
+      "integrations": "Integraciones"
+    },
+    "support": {
+      "title": "Soporte",
+      "help": "Centro de Ayuda",
+      "contact": "Contacto",
+      "status": "Estado"
+    },
+    "company": {
+      "title": "Empresa",
+      "about": "Acerca de",
+      "blog": "Blog",
+      "careers": "Carreras"
+    },
+    "copy": "© 2025 InventaTrack. Todos los derechos reservados."
+  }
+}
