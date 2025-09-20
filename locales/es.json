@@ -2,64 +2,228 @@
   "nav": {
     "features": "Características",
     "industries": "Industrias",
-    "contact": "Contacto"
+    "pricing": "Precios",
+    "contact": "Contacto",
+    "signin": "Iniciar Sesión"
   },
   "hero": {
     "title": "Gestión Inteligente de Inventario Alimentario",
-    "subtitle": "Optimiza las operaciones de tu negocio alimentario con InventaTrack. Rastrea productos, gestiona fechas de caducidad...",
-    "cta1": "Prueba Gratuita",
-    "cta2": "Ver Demo"
+    "subtitle": "Optimiza las operaciones de tu negocio alimentario con InventaTrack. Rastrea productos, gestiona fechas de caducidad, controla niveles de stock y genera información que reduce desperdicios y optimiza la eficiencia.",
+    "cta_primary": "Prueba Gratuita",
+    "cta_secondary": "Ver Demo"
   },
   "features": {
     "title": "Funcionalidades Poderosas para Negocios Alimentarios",
     "subtitle": "Todo lo que necesitas para gestionar tu inventario alimentario de manera eficiente y reducir costos operativos.",
-    "card1": {
+    "product_registration": {
       "title": "Registro de Productos",
-      "text": "Registra y categoriza fácilmente todos tus productos alimentarios con información detallada, datos nutricionales y detalles de proveedores."
+      "description": "Registra y categoriza fácilmente todos tus productos alimentarios con información detallada, datos nutricionales y detalles de proveedores."
     },
-    "card2": {
+    "expiration_control": {
       "title": "Control de Caducidad",
-      "text": "Rastrea fechas de caducidad automáticamente y recibe alertas antes de que los productos expiren, ayudándote a minimizar desperdicios y maximizar ganancias."
+      "description": "Rastrea fechas de caducidad automáticamente y recibe alertas antes de que los productos expiren, ayudándote a minimizar desperdicios y maximizar ganancias."
     },
-    "card3": {
+    "stock_management": {
       "title": "Gestión de Stock",
-      "text": "Monitorea niveles de stock en tiempo real, gestiona entradas y salidas, y recibe notificaciones cuando el inventario esté bajo."
+      "description": "Monitorea niveles de stock en tiempo real, gestiona entradas y salidas, y recibe notificaciones cuando el inventario esté bajo."
+    },
+    "smart_alerts": {
+      "title": "Alertas Inteligentes",
+      "description": "Recibe notificaciones inteligentes sobre stock bajo, productos vencidos y situaciones críticas de inventario por email o SMS."
+    },
+    "analytics_reports": {
+      "title": "Análisis y Reportes",
+      "description": "Genera reportes comprensivos sobre rotación de inventario, reducción de desperdicios y eficiencia operacional para tomar decisiones basadas en datos."
+    },
+    "process_optimization": {
+      "title": "Optimización de Procesos",
+      "description": "Optimiza tus operaciones con flujos de trabajo automatizados, reduciendo tareas manuales e incrementando la productividad general."
     }
   },
   "industries": {
     "title": "Perfecto para Cualquier Negocio Alimentario",
     "subtitle": "InventaTrack se adapta a varios sectores de la industria alimentaria, proporcionando soluciones especializadas para cada tipo de negocio.",
-    "card1": "Restaurantes",
-    "card2": "Hoteles",
-    "card3": "Supermercados"
+    "restaurants": "Restaurantes",
+    "ghost_kitchens": "Cocinas Ocultas",
+    "hotels": "Hoteles",
+    "catering_services": "Servicios de Catering",
+    "supermarkets": "Supermercados",
+    "food_distributors": "Distribuidores de Alimentos"
+  },
+  "pricing": {
+    "title": "Elige tu Plan Perfecto",
+    "subtitle": "Opciones de precios flexibles diseñadas para crecer con tu negocio alimentario, desde startups hasta operaciones empresariales.",
+    "monthly": "Mensual",
+    "annual": "Anual",
+    "save_discount": "Ahorra 20%",
+    "per_month": "/mes",
+    "plans": {
+      "starter": {
+        "name": "Inicial",
+        "description": "Perfecto para pequeños restaurantes y cafés",
+        "price_monthly": 29,
+        "price_annual": 23,
+        "features": [
+          "Hasta 500 productos",
+          "Seguimiento básico de caducidad",
+          "Alertas por email",
+          "Reportes mensuales",
+          "Acceso a app móvil",
+          "Soporte por email"
+        ],
+        "cta": "Prueba Gratuita"
+      },
+      "professional": {
+        "name": "Profesional",
+        "description": "Ideal para negocios alimentarios en crecimiento",
+        "price_monthly": 79,
+        "price_annual": 63,
+        "badge": "Más Popular",
+        "features": [
+          "Hasta 2,000 productos",
+          "Análisis avanzados",
+          "Alertas SMS + Email",
+          "Reportes semanales",
+          "Soporte multi-ubicación",
+          "Acceso API",
+          "Soporte prioritario",
+          "Integraciones personalizadas"
+        ],
+        "cta": "Prueba Gratuita"
+      },
+      "enterprise": {
+        "name": "Empresarial",
+        "description": "Para operaciones a gran escala y cadenas",
+        "price_monthly": 199,
+        "price_annual": 159,
+        "features": [
+          "Productos ilimitados",
+          "Insights de IA avanzados",
+          "Alertas en tiempo real",
+          "Reportes diarios",
+          "Ubicaciones ilimitadas",
+          "Opciones de marca blanca",
+          "Soporte dedicado 24/7",
+          "Desarrollo personalizado"
+        ],
+        "cta": "Contactar Ventas"
+      }
+    },
+    "faq": {
+      "title": "Preguntas Frecuentes",
+      "items": [
+        {
+          "question": "¿Puedo cambiar planes en cualquier momento?",
+          "answer": "Sí, puedes actualizar o degradar tu plan en cualquier momento. Los cambios toman efecto inmediatamente."
+        },
+        {
+          "question": "¿Hay una prueba gratuita?",
+          "answer": "Todos los planes incluyen una prueba gratuita de 14 días con acceso completo a las funciones. No se requiere tarjeta de crédito."
+        },
+        {
+          "question": "¿Qué métodos de pago aceptan?",
+          "answer": "Aceptamos todas las tarjetas de crédito principales, PayPal y transferencias bancarias para planes Empresariales."
+        },
+        {
+          "question": "¿Ofrecen soluciones personalizadas?",
+          "answer": "Sí, nuestro plan Empresarial incluye desarrollo personalizado e integraciones adaptadas a tus necesidades específicas."
+        }
+      ]
+    }
+  },
+  "contact": {
+    "title": "Ponte en Contacto",
+    "subtitle": "¿Listo para revolucionar tu gestión de inventario? Contáctanos hoy para una demo personalizada.",
+    "info": {
+      "email": {
+        "title": "Escríbenos",
+        "contact": "contact@inventatrack.com",
+        "support": "support@inventatrack.com"
+      },
+      "phone": {
+        "title": "Llámanos",
+        "number": "+1 (555) 123-4567",
+        "hours": "Lun-Vie 9AM-6PM EST"
+      },
+      "global": {
+        "title": "Alcance Global",
+        "available": "Disponible mundialmente",
+        "support": "Soporte 24/7"
+      }
+    },
+    "form": {
+      "title": "Envíanos un mensaje",
+      "first_name": "Nombre",
+      "last_name": "Apellido",
+      "email": "Correo Electrónico",
+      "company": "Nombre de la Empresa",
+      "business_type": {
+        "label": "Tipo de Negocio",
+        "placeholder": "Selecciona tu tipo de negocio",
+        "options": {
+          "restaurant": "Restaurante",
+          "ghost_kitchen": "Cocina Oculta",
+          "hotel": "Hotel",
+          "catering": "Servicio de Catering",
+          "supermarket": "Supermercado",
+          "distributor": "Distribuidor de Alimentos"
+        }
+      },
+      "message": "Mensaje",
+      "submit": "Enviar Mensaje",
+      "success": "¡Mensaje Enviado!"
+    }
   },
   "cta": {
     "title": "¿Listo para Transformar tu Gestión de Inventario?",
-    "subtitle": "Únete a miles de negocios alimentarios que han reducido desperdicios...",
-    "cta1": "Comenzar Gratis",
-    "cta2": "Agendar Demo"
+    "subtitle": "Únete a miles de negocios alimentarios que han reducido desperdicios e incrementado eficiencia con InventaTrack.",
+    "get_started": "Comenzar Gratis",
+    "schedule_demo": "Agendar Demo"
   },
   "footer": {
-    "brand": "InventaTrack",
-    "description": "Gestión inteligente de inventario para el negocio alimentario moderno.",
+    "brand": {
+      "description": "Gestión inteligente de inventario para el negocio alimentario moderno. Reduce desperdicios, optimiza operaciones y maximiza ganancias."
+    },
     "product": {
       "title": "Producto",
       "features": "Características",
       "pricing": "Precios",
-      "integrations": "Integraciones"
+      "integrations": "Integraciones",
+      "api": "API",
+      "security": "Seguridad"
     },
-    "support": {
-      "title": "Soporte",
-      "help": "Centro de Ayuda",
-      "contact": "Contacto",
-      "status": "Estado"
+    "solutions": {
+      "title": "Soluciones",
+      "restaurants": "Para Restaurantes",
+      "hotels": "Para Hoteles",
+      "retailers": "Para Minoristas",
+      "distributors": "Para Distribuidores",
+      "enterprise": "Empresarial"
+    },
+    "resources": {
+      "title": "Recursos",
+      "help_center": "Centro de Ayuda",
+      "documentation": "Documentación",
+      "blog": "Blog",
+      "webinars": "Webinars",
+      "case_studies": "Casos de Estudio"
     },
     "company": {
       "title": "Empresa",
-      "about": "Acerca de",
-      "blog": "Blog",
-      "careers": "Carreras"
+      "about": "Acerca de Nosotros",
+      "careers": "Carreras",
+      "press": "Prensa",
+      "partners": "Socios",
+      "contact": "Contacto"
     },
-    "copy": "© 2025 InventaTrack. Todos los derechos reservados."
+    "legal": {
+      "title": "Legal",
+      "privacy": "Política de Privacidad",
+      "terms": "Términos de Servicio",
+      "cookies": "Política de Cookies",
+      "gdpr": "GDPR"
+    },
+    "copyright": "© 2025 InventaTrack. Todos los derechos reservados.",
+    "made_with_love": "Hecho con ❤️ para negocios alimentarios en todo el mundo"
   }
 }

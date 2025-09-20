@@ -1,38 +1,267 @@
+// i18n System
 let currentLanguage = "en";
+let translations = {};
 
-document.addEventListener("DOMContentLoaded", () => {
-  loadLanguage(currentLanguage);
-
-  document.getElementById("langSwitcher").addEventListener("click", () => {
-    currentLanguage = currentLanguage === "en" ? "es" : "en";
-    loadLanguage(currentLanguage);
-  });
-});
-
-async function loadLanguage(lang) {
+// Load translations
+async function loadTranslations() {
   try {
-    const response = await fetch(`locales/${lang}.json`);
-    const translations = await response.json();
+    const enResponse = await fetch("./locales/en.json");
+    const esResponse = await fetch("./locales/es.json");
 
-    document.querySelectorAll("[data-key]").forEach((element) => {
-      const keys = element.getAttribute("data-key").split(".");
-      let text = translations;
+    translations.en = await enResponse.json();
+    translations.es = await esResponse.json();
 
-      keys.forEach((k) => {
-        if (text && text[k]) text = text[k];
-      });
-
-      if (typeof text === "string") {
-        element.textContent = text;
-      }
-    });
-
-    document.getElementById("langText").textContent =
-      lang === "en" ? "ES" : "EN";
-    document.documentElement.lang = lang;
+    // Initialize page content
+    updateLanguage();
+    generatePricingContent();
+    generateFAQContent();
+    generateBusinessTypeOptions();
   } catch (error) {
-    console.error("Error loading language:", error);
+    console.error("Error loading translations:", error);
+    // Fallback to hardcoded translations if files are not available
+    initFallbackTranslations();
   }
+}
+
+// Fallback translations (in case JSON files are not available)
+function initFallbackTranslations() {
+  translations.en = {
+    nav: {
+      features: "Features",
+      industries: "Industries",
+      pricing: "Pricing",
+      contact: "Contact",
+      signin: "Sign In",
+    },
+    hero: {
+      title: "Smart Food Inventory Management",
+      subtitle: "Streamline your food business operations with InventaTrack.",
+      cta_primary: "Start Free Trial",
+      cta_secondary: "Watch Demo",
+    },
+    // Add minimal fallback translations...
+  };
+  translations.es = {
+    nav: {
+      features: "CaracterÃ­sticas",
+      industries: "Industrias",
+      pricing: "Precios",
+      contact: "Contacto",
+      signin: "Iniciar SesiÃ³n",
+    },
+    hero: {
+      title: "GestiÃ³n Inteligente de Inventario Alimentario",
+      subtitle:
+        "Optimiza las operaciones de tu negocio alimentario con InventaTrack.",
+      cta_primary: "Prueba Gratuita",
+      cta_secondary: "Ver Demo",
+    },
+  };
+  updateLanguage();
+}
+
+// Get nested translation value
+function t(key) {
+  const keys = key.split(".");
+  let value = translations[currentLanguage];
+
+  for (const k of keys) {
+    if (value && value[k]) {
+      value = value[k];
+    } else {
+      return key; // Return key if translation not found
+    }
+  }
+
+  return value;
+}
+
+// Toggle language
+function toggleLanguage() {
+  currentLanguage = currentLanguage === "en" ? "es" : "en";
+  updateLanguage();
+  generatePricingContent();
+  generateFAQContent();
+  generateBusinessTypeOptions();
+}
+
+// Update all translatable elements
+function updateLanguage() {
+  const elements = document.querySelectorAll("[data-i18n]");
+  const langButton = document.getElementById("langText");
+
+  elements.forEach((element) => {
+    const key = element.getAttribute("data-i18n");
+    const translation = t(key);
+
+    if (element.tagName === "INPUT" || element.tagName === "TEXTAREA") {
+      element.placeholder = translation;
+    } else {
+      element.textContent = translation;
+    }
+  });
+
+  langButton.textContent = currentLanguage === "en" ? "ES" : "EN";
+  document.documentElement.lang = currentLanguage;
+}
+
+// Generate pricing cards dynamically
+function generatePricingContent() {
+  const pricingGrid = document.getElementById("pricingGrid");
+  if (!pricingGrid || !translations[currentLanguage]) return;
+
+  const plans = translations[currentLanguage].pricing.plans;
+  const planKeys = ["starter", "professional", "enterprise"];
+
+  pricingGrid.innerHTML = "";
+
+  planKeys.forEach((planKey) => {
+    const plan = plans[planKey];
+    const isProfessional = planKey === "professional";
+
+    const card = document.createElement("div");
+    card.className = `pricing-card ${isProfessional ? "featured" : ""}`;
+
+    card.innerHTML = `
+            ${
+              isProfessional
+                ? `<div class="popular-badge">${plan.badge}</div>`
+                : ""
+            }
+            <div class="pricing-header">
+                <h3>${plan.name}</h3>
+                <p>${plan.description}</p>
+            </div>
+            <div class="pricing-price">
+                <span class="currency">$</span>
+                <span class="amount monthly-price">${plan.price_monthly}</span>
+                <span class="amount annual-price" style="display: none;">${
+                  plan.price_annual
+                }</span>
+                <span class="period">${t("pricing.per_month")}</span>
+            </div>
+            <ul class="pricing-features">
+                ${plan.features
+                  .map((feature) => `<li>âœ“ ${feature}</li>`)
+                  .join("")}
+            </ul>
+            <button class="pricing-btn ${
+              isProfessional ? "btn-primary" : "btn-secondary"
+            }">${plan.cta}</button>
+        `;
+
+    pricingGrid.appendChild(card);
+  });
+}
+
+// Generate FAQ content dynamically
+function generateFAQContent() {
+  const faqGrid = document.getElementById("faqGrid");
+  if (!faqGrid || !translations[currentLanguage]) return;
+
+  const faqItems = translations[currentLanguage].pricing.faq.items;
+
+  faqGrid.innerHTML = "";
+
+  faqItems.forEach((item) => {
+    const faqItem = document.createElement("div");
+    faqItem.className = "faq-item";
+
+    faqItem.innerHTML = `
+            <h4>${item.question}</h4>
+            <p>${item.answer}</p>
+        `;
+
+    faqGrid.appendChild(faqItem);
+  });
+}
+
+// Generate business type options
+function generateBusinessTypeOptions() {
+  const businessTypeSelect = document.getElementById("businessType");
+  if (!businessTypeSelect || !translations[currentLanguage]) return;
+
+  const options =
+    translations[currentLanguage].contact.form.business_type.options;
+  const placeholder =
+    translations[currentLanguage].contact.form.business_type.placeholder;
+
+  businessTypeSelect.innerHTML = `<option value="">${placeholder}</option>`;
+
+  Object.entries(options).forEach(([key, value]) => {
+    const option = document.createElement("option");
+    option.value = key;
+    option.textContent = value;
+    businessTypeSelect.appendChild(option);
+  });
+}
+
+// Handle pricing toggle
+function initPricingToggle() {
+  const toggle = document.getElementById("billingToggle");
+
+  if (!toggle) return;
+
+  toggle.addEventListener("change", function () {
+    const monthlyPrices = document.querySelectorAll(".monthly-price");
+    const annualPrices = document.querySelectorAll(".annual-price");
+
+    if (this.checked) {
+      // Show annual prices
+      monthlyPrices.forEach((price) => (price.style.display = "none"));
+      annualPrices.forEach((price) => (price.style.display = "inline"));
+    } else {
+      // Show monthly prices
+      monthlyPrices.forEach((price) => (price.style.display = "inline"));
+      annualPrices.forEach((price) => (price.style.display = "none"));
+    }
+  });
+}
+
+// Form handling
+function handleContactForm() {
+  const form = document.getElementById("contactForm");
+
+  if (!form) return;
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    // Get form data
+    const formData = {
+      firstName: document.getElementById("firstName").value,
+      lastName: document.getElementById("lastName").value,
+      email: document.getElementById("email").value,
+      company: document.getElementById("company").value,
+      businessType: document.getElementById("businessType").value,
+      message: document.getElementById("message").value,
+    };
+
+    // Show success message
+    showFormSuccess();
+
+    // Reset form
+    form.reset();
+
+    // In a real application, you would send this data to your server
+    console.log("Form submitted:", formData);
+  });
+}
+
+function showFormSuccess() {
+  const submitBtn = document.querySelector("#contactForm .btn-primary");
+  if (!submitBtn) return;
+
+  const originalText = submitBtn.textContent;
+  const successText = t("contact.form.success");
+
+  submitBtn.textContent = successText;
+  submitBtn.style.background = "var(--secondary-color)";
+
+  setTimeout(() => {
+    submitBtn.textContent = originalText;
+    submitBtn.style.background = "";
+  }, 3000);
 }
 
 function toggleMobileMenu() {
@@ -40,47 +269,279 @@ function toggleMobileMenu() {
   navLinks.classList.toggle("active");
 }
 
-// Smooth scroll
-document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-  anchor.addEventListener("click", function (e) {
-    e.preventDefault();
-    const target = document.querySelector(this.getAttribute("href"));
-    if (target) {
-      target.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
+// Smooth scrolling for navigation links
+function initSmoothScrolling() {
+  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+    anchor.addEventListener("click", function (e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute("href"));
+      if (target) {
+        target.scrollIntoView({
+          behavior: "smooth",
+          block: "start",
+        });
+
+        // Close mobile menu if open
+        const navLinks = document.getElementById("navLinks");
+        navLinks.classList.remove("active");
+      }
+    });
   });
-});
+}
 
 // Header scroll effect
-window.addEventListener("scroll", () => {
-  const header = document.querySelector("header");
-  if (window.scrollY > 100) {
-    header.style.background = "rgba(255, 255, 255, 0.95)";
-    header.style.backdropFilter = "blur(10px)";
-  } else {
-    header.style.background = "#ffffff";
-    header.style.backdropFilter = "none";
-  }
-});
-
-// Animations
-const observerOptions = { threshold: 0.1, rootMargin: "0px 0px -50px 0px" };
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach((entry) => {
-    if (entry.isIntersecting) entry.target.classList.add("animate-on-scroll");
+function initHeaderScrollEffect() {
+  window.addEventListener("scroll", () => {
+    const header = document.querySelector("header");
+    if (window.scrollY > 100) {
+      header.style.background = "rgba(255, 255, 255, 0.95)";
+      header.style.backdropFilter = "blur(10px)";
+    } else {
+      header.style.background = "#ffffff";
+      header.style.backdropFilter = "none";
+    }
   });
-}, observerOptions);
+}
 
-document.querySelectorAll(".feature-card, .industry-card").forEach((el) => {
-  observer.observe(el);
-});
+// Initialize animations on scroll
+function initScrollAnimations() {
+  const observerOptions = {
+    threshold: 0.1,
+    rootMargin: "0px 0px -50px 0px",
+  };
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("animate-on-scroll");
+      }
+    });
+  }, observerOptions);
+
+  // Observe elements that should animate
+  document
+    .querySelectorAll(".feature-card, .industry-card, .contact-card")
+    .forEach((el) => {
+      observer.observe(el);
+    });
+}
 
 // Close mobile menu when clicking outside
-document.addEventListener("click", (e) => {
-  const navLinks = document.getElementById("navLinks");
-  const mobileMenu = document.querySelector(".mobile-menu");
+function initMobileMenuClose() {
+  document.addEventListener("click", (e) => {
+    const navLinks = document.getElementById("navLinks");
+    const mobileMenu = document.querySelector(".mobile-menu");
 
-  if (!navLinks.contains(e.target) && !mobileMenu.contains(e.target)) {
+    if (!navLinks.contains(e.target) && !mobileMenu.contains(e.target)) {
+      navLinks.classList.remove("active");
+    }
+  });
+}
+
+// Add floating label effect for form inputs
+function initFloatingLabels() {
+  const formInputs = document.querySelectorAll(
+    ".form-group input, .form-group textarea"
+  );
+
+  formInputs.forEach((input) => {
+    // Check if input has value on page load
+    if (input.value.trim() !== "") {
+      input.classList.add("has-value");
+    }
+
+    input.addEventListener("blur", function () {
+      if (this.value.trim() !== "") {
+        this.classList.add("has-value");
+      } else {
+        this.classList.remove("has-value");
+      }
+    });
+
+    input.addEventListener("focus", function () {
+      this.classList.add("has-value");
+    });
+  });
+}
+
+// Add typing effect to hero title
+function initTypingEffect() {
+  const heroTitle = document.querySelector(".hero-text h1");
+  if (!heroTitle) return;
+
+  function typeText(element, text, speed = 50) {
+    element.textContent = "";
+    let i = 0;
+
+    function type() {
+      if (i < text.length) {
+        element.textContent += text.charAt(i);
+        i++;
+        setTimeout(type, speed);
+      }
+    }
+
+    type();
+  }
+
+  // Initial typing effect
+  setTimeout(() => {
+    const heroText = t("hero.title");
+    if (heroText) {
+      typeText(heroTitle, heroText);
+    }
+  }, 500);
+}
+
+// Add pricing card animations
+function initPricingAnimations() {
+  setTimeout(() => {
+    const pricingCards = document.querySelectorAll(".pricing-card");
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry, index) => {
+          if (entry.isIntersecting) {
+            setTimeout(() => {
+              entry.target.style.opacity = "1";
+              entry.target.style.transform = "translateY(0)";
+            }, index * 200);
+          }
+        });
+      },
+      {
+        threshold: 0.1,
+        rootMargin: "0px 0px -50px 0px",
+      }
+    );
+
+    pricingCards.forEach((card) => {
+      card.style.opacity = "0";
+      card.style.transform = "translateY(30px)";
+      card.style.transition = "opacity 0.6s ease, transform 0.6s ease";
+      observer.observe(card);
+    });
+  }, 100);
+}
+
+// Initialize particle background effect for hero section
+function initParticleEffect() {
+  const hero = document.querySelector(".hero");
+  if (!hero) return;
+
+  const particlesContainer = document.createElement("div");
+  particlesContainer.className = "particles-container";
+  particlesContainer.style.cssText = `
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        pointer-events: none;
+        z-index: 0;
+    `;
+
+  // Create floating particles
+  for (let i = 0; i < 20; i++) {
+    const particle = document.createElement("div");
+    particle.className = "particle";
+    particle.style.cssText = `
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            animation: float ${5 + Math.random() * 5}s infinite ease-in-out;
+            left: ${Math.random() * 100}%;
+            top: ${Math.random() * 100}%;
+            animation-delay: ${Math.random() * 5}s;
+        `;
+    particlesContainer.appendChild(particle);
+  }
+
+  hero.insertBefore(particlesContainer, hero.firstChild);
+
+  // Add CSS animation for particles
+  if (!document.querySelector("#particle-styles")) {
+    const style = document.createElement("style");
+    style.id = "particle-styles";
+    style.textContent = `
+            @keyframes float {
+                0%, 100% {
+                    transform: translateY(0px) translateX(0px);
+                    opacity: 0.3;
+                }
+                50% {
+                    transform: translateY(-20px) translateX(10px);
+                    opacity: 0.8;
+                }
+            }
+        `;
+    document.head.appendChild(style);
+  }
+}
+
+// Add loading animation
+function initLoadingAnimation() {
+  window.addEventListener("load", () => {
+    document.body.style.opacity = "0";
+    document.body.style.transition = "opacity 0.5s ease";
+
+    setTimeout(() => {
+      document.body.style.opacity = "1";
+    }, 100);
+  });
+}
+
+// Initialize all functions when DOM is loaded
+document.addEventListener("DOMContentLoaded", function () {
+  // Load translations first
+  loadTranslations().then(() => {
+    initSmoothScrolling();
+    initHeaderScrollEffect();
+    initScrollAnimations();
+    initMobileMenuClose();
+    initFloatingLabels();
+    handleContactForm();
+    initTypingEffect();
+    initParticleEffect();
+    initLoadingAnimation();
+    initPricingToggle();
+    initPricingAnimations();
+
+    console.log("InventaTrack website initialized successfully with i18n!");
+  });
+});
+
+// Handle window resize
+window.addEventListener("resize", () => {
+  // Close mobile menu on resize
+  const navLinks = document.getElementById("navLinks");
+  if (window.innerWidth > 768) {
     navLinks.classList.remove("active");
   }
 });
+
+// Add keyboard navigation support
+document.addEventListener("keydown", (e) => {
+  // Close mobile menu on escape
+  if (e.key === "Escape") {
+    const navLinks = document.getElementById("navLinks");
+    navLinks.classList.remove("active");
+  }
+
+  // Toggle language with Ctrl+L
+  if (e.ctrlKey && e.key === "l") {
+    e.preventDefault();
+    toggleLanguage();
+  }
+});
+
+// Export functions for global access (if needed)
+window.InventaTrack = {
+  toggleLanguage,
+  toggleMobileMenu,
+  updateLanguage,
+  t,
+};
