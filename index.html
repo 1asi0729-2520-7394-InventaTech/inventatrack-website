@@ -12,13 +12,15 @@
         <nav>
           <a href="#" class="logo">InventaTrack</a>
           <ul class="nav-links" id="navLinks">
-            <li><a href="#features" data-key="nav.features">Features</a></li>
+            <li><a href="#home" data-i18n="nav.home">Home</a></li>
+            <li><a href="#features" data-i18n="nav.features">Features</a></li>
+            <li><a href="#pricing" data-i18n="nav.pricing">Pricing</a></li>
+            <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
             <li>
-              <a href="#industries" data-key="nav.industries">Industries</a>
+              <a href="#" class="btn-signin" data-i18n="nav.signin">Sign In</a>
             </li>
-            <li><a href="#contact" data-key="nav.contact">Contact</a></li>
             <li>
-              <button class="language-switcher" id="langSwitcher">
+              <button class="language-switcher" onclick="toggleLanguage()">
                 <span id="langText">ES</span>
               </button>
             </li>
@@ -29,20 +31,24 @@
     </header>
 
     <main>
-      <!-- Hero -->
-      <section class="hero">
+      <section class="hero" id="home">
         <div class="container">
           <div class="hero-content">
             <div class="hero-text">
-              <h1 data-key="hero.title">Smart Food Inventory Management</h1>
-              <p data-key="hero.subtitle">
-                Streamline your food business operations with InventaTrack...
+              <h1 data-i18n="hero.title">Smart Food Inventory Management</h1>
+              <p data-i18n="hero.subtitle">
+                Streamline your food business operations with InventaTrack.
+                Track products, manage expiration dates, control stock levels,
+                and generate insights that reduce waste and optimize efficiency.
               </p>
               <div class="cta-buttons">
-                <a href="#" class="btn btn-primary" data-key="hero.cta1"
+                <a href="#" class="btn btn-primary" data-i18n="hero.cta_primary"
                   >Start Free Trial</a
                 >
-                <a href="#" class="btn btn-secondary" data-key="hero.cta2"
+                <a
+                  href="#"
+                  class="btn btn-secondary"
+                  data-i18n="hero.cta_secondary"
                   >Watch Demo</a
                 >
               </div>
@@ -63,142 +69,333 @@
         </div>
       </section>
 
-      <!-- Features -->
       <section class="features" id="features">
         <div class="container">
           <div class="section-header">
-            <h2 data-key="features.title">
+            <h2 data-i18n="features.title">
               Powerful Features for Food Businesses
             </h2>
-            <p data-key="features.subtitle">
-              Everything you need to manage your food inventory efficiently...
+            <p data-i18n="features.subtitle">
+              Everything you need to manage your food inventory efficiently and
+              reduce operational costs.
             </p>
           </div>
           <div class="features-grid">
-            <!-- Feature 1 -->
             <div class="feature-card">
               <div class="feature-icon">📦</div>
-              <h3 data-key="features.card1.title">Product Registration</h3>
-              <p data-key="features.card1.text">
-                Easily register and categorize...
+              <h3 data-i18n="features.product_registration.title">
+                Product Registration
+              </h3>
+              <p data-i18n="features.product_registration.description">
+                Easily register and categorize all your food products with
+                detailed information, nutritional data, and supplier details.
               </p>
             </div>
-
-            <!-- Feature 2 -->
             <div class="feature-card">
-              <div class="feature-icon">⏰</div>
-              <h3 data-key="features.card2.title">Expiration Control</h3>
-              <p data-key="features.card2.text">
-                Track expiration dates automatically...
+              <div class="feature-icon">📅</div>
+              <h3 data-i18n="features.expiration_control.title">
+                Expiration Control
+              </h3>
+              <p data-i18n="features.expiration_control.description">
+                Track expiration dates automatically and receive alerts before
+                products expire, helping you minimize waste and maximize
+                profits.
               </p>
             </div>
-
-            <!-- Feature 3 -->
             <div class="feature-card">
               <div class="feature-icon">📊</div>
-              <h3 data-key="features.card3.title">Stock Management</h3>
-              <p data-key="features.card3.text">
-                Monitor stock levels in real time...
+              <h3 data-i18n="features.smart_alerts.title">Smart Alerts</h3>
+              <p data-i18n="features.smart_alerts.description">
+                Receive intelligent notifications for low stock, expired
+                products, and critical inventory situations via email or SMS.
               </p>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Industries -->
-      <section class="industries" id="industries">
+      <section class="pricing" id="pricing">
         <div class="container">
           <div class="section-header">
-            <h2 data-key="industries.title">Perfect for Every Food Business</h2>
-            <p data-key="industries.subtitle">
-              InventaTrack adapts to various...
+            <h2 data-i18n="pricing.title">Choose Your Perfect Plan</h2>
+            <p data-i18n="pricing.subtitle">
+              Flexible pricing options designed to grow with your food business,
+              from startups to enterprise operations.
             </p>
           </div>
-          <div class="industries-grid">
-            <!-- Industry 1 -->
-            <div class="industry-card">
-              <div class="industry-icon">🍽️</div>
-              <h3 data-key="industries.card1">Restaurants</h3>
-            </div>
 
-            <!-- Industry 2 -->
-            <div class="industry-card">
-              <div class="industry-icon">🏨</div>
-              <h3 data-key="industries.card2">Hotels</h3>
-            </div>
+          <div class="pricing-toggle">
+            <span class="toggle-label" data-i18n="pricing.monthly"
+              >Monthly</span
+            >
+            <label class="toggle-switch">
+              <input type="checkbox" id="billingToggle" />
+              <span class="toggle-slider"></span>
+            </label>
+            <span class="toggle-label" data-i18n="pricing.annual">Annual</span>
+            <span class="toggle-discount" data-i18n="pricing.save_discount"
+              >Save 20%</span
+            >
+          </div>
 
-            <!-- Industry 3 -->
-            <div class="industry-card">
-              <div class="industry-icon">🛒</div>
-              <h3 data-key="industries.card3">Supermarkets</h3>
+          <div class="pricing-grid" id="pricingGrid">
+            <!-- Pricing cards will be generated by JavaScript -->
+          </div>
+
+          <div class="pricing-faq">
+            <h3 data-i18n="pricing.faq.title">Frequently Asked Questions</h3>
+            <div class="faq-grid" id="faqGrid">
+              <!-- FAQ items will be generated by JavaScript -->
             </div>
           </div>
         </div>
       </section>
 
-      <!-- CTA -->
-      <section class="cta" id="contact">
+      <section class="contact" id="contact">
         <div class="container">
-          <h2 class="cta-title" data-key="cta.title">
-            Ready to Transform Your Inventory Management?
-          </h2>
-          <p class="cta-subtitle" data-key="cta.subtitle">
-            Join thousands of food businesses that have reduced waste...
-          </p>
-          <div class="cta-buttons">
-            <a href="#get-started" class="btn primary" data-key="cta.button1"
-              >Get Started Free</a
-            >
-            <a href="#demo" class="btn secondary" data-key="cta.button2"
-              >Schedule Demo</a
-            >
+          <div class="section-header">
+            <h2 data-i18n="contact.title">Get in Touch</h2>
+            <p data-i18n="contact.subtitle">
+              Ready to revolutionize your inventory management? Contact us today
+              for a personalized demo.
+            </p>
+          </div>
+          <div class="contact-content">
+            <div class="contact-info">
+              <div class="contact-card">
+                <div class="contact-icon">📧</div>
+                <h3 data-i18n="contact.info.email.title">Email Us</h3>
+                <p data-i18n="contact.info.email.contact">
+                  contact@inventatrack.com
+                </p>
+                <p data-i18n="contact.info.email.support">
+                  support@inventatrack.com
+                </p>
+              </div>
+              <div class="contact-card">
+                <div class="contact-icon">📞</div>
+                <h3 data-i18n="contact.info.phone.title">Call Us</h3>
+                <p data-i18n="contact.info.phone.number">+1 (555) 123-4567</p>
+                <p data-i18n="contact.info.phone.hours">Mon-Fri 9AM-6PM EST</p>
+              </div>
+              <div class="contact-card">
+                <div class="contact-icon">🌍</div>
+                <h3 data-i18n="contact.info.global.title">Global Reach</h3>
+                <p data-i18n="contact.info.global.available">
+                  Available worldwide
+                </p>
+                <p data-i18n="contact.info.global.support">24/7 support</p>
+              </div>
+            </div>
+            <div class="contact-form">
+              <h3 data-i18n="contact.form.title">Send us a message</h3>
+              <form id="contactForm">
+                <div class="form-row">
+                  <div class="form-group">
+                    <input
+                      type="text"
+                      id="firstName"
+                      placeholder=" "
+                      required
+                    />
+                    <label for="firstName" data-i18n="contact.form.first_name"
+                      >First Name</label
+                    >
+                  </div>
+                  <div class="form-group">
+                    <input type="text" id="lastName" placeholder=" " required />
+                    <label for="lastName" data-i18n="contact.form.last_name"
+                      >Last Name</label
+                    >
+                  </div>
+                </div>
+                <div class="form-group">
+                  <input type="email" id="email" placeholder=" " required />
+                  <label for="email" data-i18n="contact.form.email"
+                    >Email Address</label
+                  >
+                </div>
+                <div class="form-group">
+                  <input type="text" id="company" placeholder=" " required />
+                  <label for="company" data-i18n="contact.form.company"
+                    >Company Name</label
+                  >
+                </div>
+                <div class="form-group">
+                  <select id="businessType" required>
+                    <option value="" disabled selected>
+                      Select your business type
+                    </option>
+                    <option value="restaurant">Restaurant</option>
+                    <option value="hotel">Hotel</option>
+                    <option value="retail">Retail</option>
+                    <option value="distributor">Distributor</option>
+                    <option value="other">Other</option>
+                  </select>
+                  <label
+                    for="businessType"
+                    data-i18n="contact.form.business_type.label"
+                    >Business Type</label
+                  >
+                </div>
+                <div class="form-group">
+                  <textarea
+                    id="message"
+                    placeholder=" "
+                    rows="4"
+                    required
+                  ></textarea>
+                  <label for="message" data-i18n="contact.form.message"
+                    >Message</label
+                  >
+                </div>
+                <button
+                  type="submit"
+                  class="btn btn-primary"
+                  data-i18n="contact.form.submit"
+                >
+                  Send Message
+                </button>
+              </form>
+            </div>
           </div>
         </div>
       </section>
     </main>
 
-    <!-- Footer -->
     <footer>
       <div class="container">
         <div class="footer-content">
-          <!-- Section 1 -->
-          <div class="footer-section">
-            <h3 data-key="footer.brand">InventaTrack</h3>
-            <p data-key="footer.description">
-              Smart inventory management for the modern food business.
-            </p>
+          <div class="footer-section footer-brand">
+            <div class="footer-logo">
+              <h3>InventaTrack</h3>
+              <p data-i18n="footer.brand.description">
+                Smart inventory management for the modern food business. Reduce
+                waste, optimize operations, and maximize profits.
+              </p>
+            </div>
+            <div class="social-links">
+              <a href="#" class="social-link">📘</a>
+              <a href="#" class="social-link">🐦</a>
+              <a href="#" class="social-link">💼</a>
+              <a href="#" class="social-link">📸</a>
+            </div>
           </div>
-
-          <!-- Section 2 -->
           <div class="footer-section">
-            <h3 data-key="footer.product.title">Product</h3>
-            <p data-key="footer.product.features">Features</p>
-            <p data-key="footer.product.pricing">Pricing</p>
-            <p data-key="footer.product.integrations">Integrations</p>
+            <h4 data-i18n="footer.product.title">Product</h4>
+            <ul>
+              <li>
+                <a href="#" data-i18n="footer.product.features">Features</a>
+              </li>
+              <li>
+                <a href="#" data-i18n="footer.product.pricing">Pricing</a>
+              </li>
+              <li>
+                <a href="#" data-i18n="footer.product.integrations"
+                  >Integrations</a
+                >
+              </li>
+              <li><a href="#" data-i18n="footer.product.api">API</a></li>
+              <li>
+                <a href="#" data-i18n="footer.product.security">Security</a>
+              </li>
+            </ul>
           </div>
-
-          <!-- Section 3 -->
           <div class="footer-section">
-            <h3 data-key="footer.support.title">Support</h3>
-            <p data-key="footer.support.help">Help Center</p>
-            <p data-key="footer.support.contact">Contact</p>
-            <p data-key="footer.support.status">Status</p>
+            <h4 data-i18n="footer.solutions.title">Solutions</h4>
+            <ul>
+              <li>
+                <a href="#" data-i18n="footer.solutions.restaurants"
+                  >For Restaurants</a
+                >
+              </li>
+              <li>
+                <a href="#" data-i18n="footer.solutions.hotels">For Hotels</a>
+              </li>
+              <li>
+                <a href="#" data-i18n="footer.solutions.retailers"
+                  >For Retailers</a
+                >
+              </li>
+              <li>
+                <a href="#" data-i18n="footer.solutions.distributors"
+                  >For Distributors</a
+                >
+              </li>
+              <li>
+                <a href="#" data-i18n="footer.solutions.enterprise"
+                  >Enterprise</a
+                >
+              </li>
+            </ul>
           </div>
-
-          <!-- Section 4 -->
           <div class="footer-section">
-            <h3 data-key="footer.company.title">Company</h3>
-            <p data-key="footer.company.about">About</p>
-            <p data-key="footer.company.blog">Blog</p>
-            <p data-key="footer.company.careers">Careers</p>
+            <h4 data-i18n="footer.resources.title">Resources</h4>
+            <ul>
+              <li>
+                <a href="#" data-i18n="footer.resources.help_center"
+                  >Help Center</a
+                >
+              </li>
+              <li>
+                <a href="#" data-i18n="footer.resources.documentation"
+                  >Documentation</a
+                >
+              </li>
+              <li><a href="#" data-i18n="footer.resources.blog">Blog</a></li>
+              <li>
+                <a href="#" data-i18n="footer.resources.webinars">Webinars</a>
+              </li>
+              <li>
+                <a href="#" data-i18n="footer.resources.case_studies"
+                  >Case Studies</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div class="footer-section">
+            <h4 data-i18n="footer.company.title">Company</h4>
+            <ul>
+              <li><a href="#" data-i18n="footer.company.about">About Us</a></li>
+              <li>
+                <a href="#" data-i18n="footer.company.careers">Careers</a>
+              </li>
+              <li><a href="#" data-i18n="footer.company.press">Press</a></li>
+              <li>
+                <a href="#" data-i18n="footer.company.partners">Partners</a>
+              </li>
+              <li>
+                <a href="#" data-i18n="footer.company.contact">Contact</a>
+              </li>
+            </ul>
+          </div>
+          <div class="footer-section">
+            <h4 data-i18n="footer.legal.title">Legal</h4>
+            <ul>
+              <li>
+                <a href="#" data-i18n="footer.legal.privacy">Privacy Policy</a>
+              </li>
+              <li>
+                <a href="#" data-i18n="footer.legal.terms">Terms of Service</a>
+              </li>
+              <li>
+                <a href="#" data-i18n="footer.legal.cookies">Cookie Policy</a>
+              </li>
+              <li><a href="#" data-i18n="footer.legal.gdpr">GDPR</a></li>
+            </ul>
           </div>
         </div>
-
-        <!-- Bottom -->
         <div class="footer-bottom">
-          <p data-key="footer.copy">
-            © 2025 InventaTrack. All rights reserved.
-          </p>
+          <div class="footer-bottom-content">
+            <p data-i18n="footer.copyright">
+              © 2025 InventaTrack. All rights reserved.
+            </p>
+            <div class="footer-bottom-links">
+              <span data-i18n="footer.made_with_love"
+                >Made with ❤️ for food businesses worldwide</span
+              >
+            </div>
+          </div>
         </div>
       </div>
     </footer>
