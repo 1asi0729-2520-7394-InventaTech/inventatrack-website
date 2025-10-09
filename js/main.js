@@ -18,46 +18,7 @@ async function loadTranslations() {
     generateBusinessTypeOptions();
   } catch (error) {
     console.error("Error loading translations:", error);
-    // Fallback to hardcoded translations if files are not available
-    initFallbackTranslations();
   }
-}
-
-// Fallback translations (in case JSON files are not available)
-function initFallbackTranslations() {
-  translations.en = {
-    nav: {
-      features: "Features",
-      industries: "Industries",
-      pricing: "Pricing",
-      contact: "Contact",
-      signin: "Sign In",
-    },
-    hero: {
-      title: "Smart Food Inventory Management",
-      subtitle: "Streamline your food business operations with InventaTrack.",
-      cta_primary: "Start Free Trial",
-      cta_secondary: "Watch Demo",
-    },
-    // Add minimal fallback translations...
-  };
-  translations.es = {
-    nav: {
-      features: "CaracterÃ­sticas",
-      industries: "Industrias",
-      pricing: "Precios",
-      contact: "Contacto",
-      signin: "Iniciar SesiÃ³n",
-    },
-    hero: {
-      title: "GestiÃ³n Inteligente de Inventario Alimentario",
-      subtitle:
-        "Optimiza las operaciones de tu negocio alimentario con InventaTrack.",
-      cta_primary: "Prueba Gratuita",
-      cta_secondary: "Ver Demo",
-    },
-  };
-  updateLanguage();
 }
 
 // Get nested translation value
@@ -110,24 +71,67 @@ function generatePricingContent() {
   const pricingGrid = document.getElementById("pricingGrid");
   if (!pricingGrid || !translations[currentLanguage]) return;
 
-  const plans = translations[currentLanguage].pricing.plans;
-  const planKeys = ["starter", "professional", "enterprise"];
+  // Solo dos planes: Free y Pro
+  const plans = {
+    free: {
+      name: currentLanguage === "es" ? "Gratis" : "Free",
+      description:
+        currentLanguage === "es"
+          ? "Ideal para probar InventaTrack sin costo."
+          : "Perfect for trying InventaTrack at no cost.",
+      price_monthly: "0",
+      price_annual: "0",
+      features: [
+        currentLanguage === "es" ? "Hasta 100 productos" : "Up to 100 products",
+        currentLanguage === "es"
+          ? "Alertas básicas por email"
+          : "Basic email alerts",
+        currentLanguage === "es" ? "Reportes mensuales" : "Monthly reports",
+        currentLanguage === "es" ? "Soporte por email" : "Email support",
+      ],
+      cta: currentLanguage === "es" ? "Comenzar Gratis" : "Start Free",
+      badge: "",
+    },
+    pro: {
+      name: currentLanguage === "es" ? "Pro" : "Pro",
+      description:
+        currentLanguage === "es"
+          ? "Para negocios que buscan crecer y optimizar."
+          : "For businesses looking to grow and optimize.",
+      price_monthly: "49",
+      price_annual: "39",
+      features: [
+        currentLanguage === "es"
+          ? "Hasta 5,000 productos"
+          : "Up to 5,000 products",
+        currentLanguage === "es"
+          ? "Alertas avanzadas (email y SMS)"
+          : "Advanced alerts (email & SMS)",
+        currentLanguage === "es"
+          ? "Reportes semanales y mensuales"
+          : "Weekly & monthly reports",
+        currentLanguage === "es" ? "Soporte prioritario" : "Priority support",
+        currentLanguage === "es"
+          ? "Integraciones personalizadas"
+          : "Custom integrations",
+      ],
+      cta: currentLanguage === "es" ? "Comenzar Pro" : "Start Pro",
+      badge: currentLanguage === "es" ? "Más Popular" : "Most Popular",
+    },
+  };
 
+  const planKeys = ["free", "pro"];
   pricingGrid.innerHTML = "";
 
   planKeys.forEach((planKey) => {
     const plan = plans[planKey];
-    const isProfessional = planKey === "professional";
+    const isPro = planKey === "pro";
 
     const card = document.createElement("div");
-    card.className = `pricing-card ${isProfessional ? "featured" : ""}`;
+    card.className = `pricing-card ${isPro ? "featured" : ""}`;
 
     card.innerHTML = `
-            ${
-              isProfessional
-                ? `<div class="popular-badge">${plan.badge}</div>`
-                : ""
-            }
+            ${isPro ? `<div class="popular-badge">${plan.badge}</div>` : ""}
             <div class="pricing-header">
                 <h3>${plan.name}</h3>
                 <p>${plan.description}</p>
@@ -138,15 +142,17 @@ function generatePricingContent() {
                 <span class="amount annual-price" style="display: none;">${
                   plan.price_annual
                 }</span>
-                <span class="period">${t("pricing.per_month")}</span>
+                <span class="period">${
+                  currentLanguage === "es" ? "/mes" : "/month"
+                }</span>
             </div>
             <ul class="pricing-features">
                 ${plan.features
-                  .map((feature) => `<li>âœ“ ${feature}</li>`)
+                  .map((feature) => `<li>✔ ${feature}</li>`)
                   .join("")}
             </ul>
             <button class="pricing-btn ${
-              isProfessional ? "btn-primary" : "btn-secondary"
+              isPro ? "btn-primary" : "btn-secondary"
             }">${plan.cta}</button>
         `;
 
