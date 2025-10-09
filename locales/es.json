@@ -1,5 +1,6 @@
 {
   "nav": {
+    "home": "Inicio",
     "features": "Características",
     "industries": "Industrias",
     "pricing": "Precios",
@@ -9,8 +10,8 @@
   "hero": {
     "title": "Gestión Inteligente de Inventario Alimentario",
     "subtitle": "Optimiza las operaciones de tu negocio alimentario con InventaTrack. Rastrea productos, gestiona fechas de caducidad, controla niveles de stock y genera información que reduce desperdicios y optimiza la eficiencia.",
-    "cta_primary": "Prueba Gratuita",
-    "cta_secondary": "Ver Demo"
+    "cta_primary": "Ver Planes",
+    "cta_secondary": "Inscribete Ahora"
   },
   "features": {
     "title": "Funcionalidades Poderosas para Negocios Alimentarios",

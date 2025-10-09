@@ -1,5 +1,6 @@
 {
   "nav": {
+    "home": "Home",
     "features": "Features",
     "industries": "Industries",
     "pricing": "Pricing",
@@ -9,8 +10,8 @@
   "hero": {
     "title": "Smart Food Inventory Management",
     "subtitle": "Streamline your food business operations with InventaTrack. Track products, manage expiration dates, control stock levels, and generate insights that reduce waste and optimize efficiency.",
-    "cta_primary": "Start Free Trial",
-    "cta_secondary": "Watch Demo"
+    "cta_primary": "See Plans",
+    "cta_secondary": "Register Now"
   },
   "features": {
     "title": "Powerful Features for Food Businesses",
