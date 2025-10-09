@@ -636,16 +636,13 @@ input:checked + .toggle-slider:before {
 .contact .section-header h2,
 .contact .section-header p {
   color: var(--white);
-}
-
-.contact .section-header p {
   opacity: 0.9;
 }
 
 .contact-content {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 4rem;
+  gap: 3rem;
   margin-top: 3rem;
 }
 
@@ -667,8 +664,9 @@ input:checked + .toggle-slider:before {
 }
 
 .contact-card:hover {
-  transform: translateY(-5px);
-  background: rgba(255, 255, 255, 0.15);
+  transform: translateY(-6px);
+  background: rgba(255, 255, 255, 0.18);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
 }
 
 .contact-icon {
@@ -689,11 +687,12 @@ input:checked + .toggle-slider:before {
 }
 
 .contact-form {
-  background: rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
   padding: 2.5rem;
   border-radius: 20px;
+  box-shadow: var(--shadow);
 }
 
 .contact-form h3 {
@@ -707,9 +706,17 @@ input:checked + .toggle-slider:before {
 .contact-form .form-group input,
 .contact-form .form-group select,
 .contact-form .form-group textarea {
-  background: rgba(255, 255, 255, 0.9);
-  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: #fff;
   color: var(--text-dark);
+  border: 2px solid #e5e7eb;
+}
+
+.contact-form .form-group label {
+  color: #222 !important;
+  font-weight: 600;
+  background: #fff;
+  padding: 0 5px;
+  opacity: 1;
 }
 
 .contact-form .form-group input:focus,
@@ -730,7 +737,14 @@ input:checked + .toggle-slider:before {
 .contact-form .form-group input:not(:placeholder-shown) + label,
 .contact-form .form-group select:not(:placeholder-shown) + label,
 .contact-form .form-group textarea:not(:placeholder-shown) + label {
-  color: var(--white);
+  color: var(--primary-color) !important;
+  background: #fff;
+}
+
+.contact-form .form-group input::placeholder,
+.contact-form .form-group textarea::placeholder {
+  color: #888;
+  opacity: 1;
 }
 
 .form-row {
@@ -741,7 +755,7 @@ input:checked + .toggle-slider:before {
 
 .form-group {
   position: relative;
-  margin-bottom: 2rem;
+  margin-bottom: 1.8rem;
 }
 
 .form-group input,
@@ -749,11 +763,13 @@ input:checked + .toggle-slider:before {
 .form-group textarea {
   width: 100%;
   padding: 15px;
-  border: 2px solid #e5e7eb;
+  border: 2px solid transparent;
   border-radius: 10px;
   font-size: 1rem;
   transition: all 0.3s ease;
-  background: var(--white);
+  background: rgba(255, 255, 255, 0.95);
+  color: var(--text-dark);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
 }
 
 .form-group input:focus,
@@ -766,14 +782,15 @@ input:checked + .toggle-slider:before {
 
 .form-group label {
   position: absolute;
-  top: 15px;
-  left: 15px;
+  top: 14px;
+  left: 16px;
   color: var(--text-light);
   font-size: 1rem;
   transition: all 0.3s ease;
   pointer-events: none;
-  background: var(--white);
+  background: rgba(255, 255, 255, 0.9);
   padding: 0 5px;
+  border-radius: 4px;
 }
 
 .form-group input:focus + label,
@@ -782,9 +799,11 @@ input:checked + .toggle-slider:before {
 .form-group input:not(:placeholder-shown) + label,
 .form-group select:not(:placeholder-shown) + label,
 .form-group textarea:not(:placeholder-shown) + label {
-  top: -8px;
-  font-size: 0.875rem;
+  top: -9px;
+  left: 12px;
+  font-size: 0.8rem;
   color: var(--primary-color);
+  background: #fff;
 }
 
 .form-group select + label {
