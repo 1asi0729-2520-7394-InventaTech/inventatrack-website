@@ -346,6 +346,18 @@ nav {
   color: #333;
 }
 
+.about-the-team-video {
+  padding: 60px 0;
+  text-align: center;
+}
+
+.about-the-team-video .video-title {
+  font-size: 28px;
+  font-weight: 600;
+  margin-bottom: 25px;
+  color: #333;
+}
+
 .video-wrapper {
   position: relative;
   width: 100%;
