@@ -334,10 +334,36 @@ nav {
   line-height: 1.6;
 }
 
-/* Target Industries */
-.industries {
-  padding: 100px 0;
-  background: var(--white);
+.product-video {
+  padding: 60px 0;
+  text-align: center;
+}
+
+.product-video .video-title {
+  font-size: 28px;
+  font-weight: 600;
+  margin-bottom: 25px;
+  color: #333;
+}
+
+.video-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding-bottom: 56.25%;
+  height: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+}
+
+.video-wrapper iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
 }
 
 /* Pricing Section */
